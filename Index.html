@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certidão de Nascimento Reborn - Temas Pastel Claros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: #fafafa;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('data:image/svg+xml;utf8,<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="2" fill="%23e0e0e0" opacity="0.5"/></svg>');
+        }
+        
+        .theme-selection {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 1000px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(200, 200, 200, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .theme-selection h2 {
+            color: #888;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .theme-options {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .theme-option {
+            width: 250px;
+            height: 180px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(200, 200, 200, 0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: relative;
+            background-color: white;
+        }
+        
+        .theme-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border-color: rgba(180, 180, 180, 0.7);
+        }
+        
+        .theme-option.active {
+            border-color: #aaa;
+            box-shadow: 0 0 0 2px rgba(170, 170, 170, 0.3), 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .theme-preview {
+            width: 100%;
+            height: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .theme-name {
+            text-align: center;
+            padding: 12px;
+            font-weight: 400;
+            font-size: 16px;
+            color: #777;
+            background-color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 1px;
+        }
+        
+        .theme-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #888;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            z-index: 10;
+            border: 1px solid rgba(200, 200, 200, 0.5);
+        }
+        
+        /* Tema P1 - Lavanda Suave */
+        .theme-p1 .theme-preview {
+            background: linear-gradient(135deg, #f5f0ff, #f0e6ff);
+        }
+        
+        .theme-p1 .decoration-sample {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        
+        .theme-p1 .decoration-sample:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            background-color: #e6d6ff;
+            top: 25px;
+            left: 30px;
+        }
+        
+        .theme-p1 .decoration-sample:nth-child(2) {
+            width: 30px;
+            height: 30px;
+            background-color: #d9c7ff;
+            top: 45px;
+            right: 40px;
+        }
+        
+        .theme-p1 .decoration-sample:nth-child(3) {
+            width: 25px;
+            height: 25px;
+            background-color: #ccb8ff;
+            bottom: 30px;
+            left: 60px;
+        }
+        
+        /* Tema P2 - Pêssego Suave */
+        .theme-p2 .theme-preview {
+            background: linear-gradient(135deg, #fff0f0, #ffe6e6);
+        }
+        
+        .theme-p2 .decoration-sample {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        
+        .theme-p2 .decoration-sample:nth-child(1) {
+            width: 35px;
+            height: 35px;
+            background-color: #ffd9d9;
+            top: 30px;
+            left: 35px;
+        }
+        
+        .theme-p2 .decoration-sample:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            background-color: #ffcccc;
+            top: 50px;
+            right: 35px;
+        }
+        
+        .theme-p2 .decoration-sample:nth-child(3) {
+            width: 30px;
+            height: 30px;
+            background-color: #ffbfbf;
+            bottom: 25px;
+            left: 50px;
+        }
+        
+        /* Tema P3 - Mint Suave */
+        .theme-p3 .theme-preview {
+            background: linear-gradient(135deg, #f0fff5, #e6fff0);
+        }
+        
+        .theme-p3 .decoration-sample {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        
+        .theme-p3 .decoration-sample:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            background-color: #d9ffeb;
+            top: 25px;
+            left: 30px;
+        }
+        
+        .theme-p3 .decoration-sample:nth-child(2) {
+            width: 35px;
+            height: 35px;
+            background-color: #ccffe0;
+            top: 45px;
+            left: 60px;
+        }
+        
+        .theme-p3 .decoration-sample:nth-child(3) {
+            width: 30px;
+            height: 30px;
+            background-color: #bfffda;
+            bottom: 25px;
+            right: 40px;
+        }
+        
+        /* Estilos gerais dos certificados */
+        .certificate-container {
+            width: 21cm;
+            min-height: 29.7cm;
+            position: relative;
+            padding: 50px 45px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+            background-color: white;
+        }
+        
+        .certificate-border {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-top: 20px;
+        }
+        
+        .header h1 {
+            font-size: 44px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 300;
+            color: #666;
+        }
+        
+        .header h2 {
+            font-size: 28px;
+            font-weight: 300;
+            padding-bottom: 12px;
+            margin-bottom: 30px;
+            display: inline-block;
+            padding-left: 30px;
+            padding-right: 30px;
+            color: #888;
+        }
+        
+        .content {
+            margin: 30px 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .info-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+        }
+        
+        .info-section h3 {
+            font-size: 22px;
+            margin-bottom: 18px;
+            font-weight: 400;
+            padding: 10px 18px;
+            border-radius: 8px;
+            display: inline-block;
+            color: #777;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            align-items: flex-end;
+        }
+        
+        .info-label {
+            width: 210px;
+            font-weight: 400;
+            font-size: 17px;
+            padding-right: 15px;
+            color: #777;
+        }
+        
+        .info-value {
+            flex: 1;
+            border-bottom: 1px dotted #ddd;
+            padding-bottom: 6px;
+            font-size: 17px;
+            min-height: 28px;
+            color: #555;
+        }
+        
+        .special-notes {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        
+        .special-notes h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 400;
+            color: #777;
+        }
+        
+        .special-notes p {
+            line-height: 1.6;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .signature-container {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            position: relative;
+        }
+        
+        .signature-box {
+            display: inline-block;
+            width: 65%;
+            text-align: center;
+            padding: 15px;
+        }
+        
+        .signature-line {
+            width: 100%;
+            border-top: 1px dashed #ccc;
+            margin-bottom: 8px;
+            height: 1px;
+        }
+        
+        .signature-label {
+            font-size: 18px;
+            font-weight: 400;
+            margin-top: 5px;
+            color: #777;
+            letter-spacing: 1px;
+        }
+        
+        .decorations {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.2;
+            animation: floatPastel 12s infinite ease-in-out;
+            border-radius: 50%;
+        }
+        
+        @keyframes floatPastel {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        .baby-icon {
+            position: absolute;
+            top: 40px;
+            right: 45px;
+            width: 70px;
+            height: 70px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: 2;
+            opacity: 0.8;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 120px;
+            color: rgba(200, 200, 200, 0.07);
+            font-weight: 300;
+            letter-spacing: 10px;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Tema P1 - Lavanda Suave */
+        .certificate-container.theme-p1 {
+            border: 15px solid #f0e6ff;
+            background-color: #fcfaff;
+        }
+        
+        .theme-p1 .certificate-border {
+            border: 1px solid #e6d6ff;
+        }
+        
+        .theme-p1 .header h1 {
+            color: #9988cc;
+        }
+        
+        .theme-p1 .header h2 {
+            color: #aa99dd;
+            border-bottom: 1px dotted #d9c7ff;
+        }
+        
+        .theme-p1 .info-section h3 {
+            color: #9988cc;
+            background-color: rgba(240, 230, 255, 0.5);
+            border-left: 3px solid #d9c7ff;
+        }
+        
+        .theme-p1 .info-label {
+            color: #8877bb;
+        }
+        
+        .theme-p1 .info-value {
+            color: #7766aa;
+            border-bottom-color: #e6d6ff;
+        }
+        
+        .theme-p1 .info-section {
+            border-bottom: 1px solid #f0e6ff;
+        }
+        
+        .theme-p1 .special-notes {
+            background-color: rgba(245, 240, 255, 0.7);
+            border: 1px solid #e6d6ff;
+        }
+        
+        .theme-p1 .special-notes h3 {
+            color: #8877bb;
+        }
+        
+        .theme-p1 .special-notes p {
+            color: #7766aa;
+        }
+        
+        .theme-p1 .signature-line {
+            border-color: #d9c7ff;
+        }
+        
+        .theme-p1 .signature-label {
+            color: #8877bb;
+        }
+        
+        .theme-p1 .baby-icon {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="45" r="25" fill="%23f0e6ff"/><circle cx="50" cy="45" r="20" fill="%23fcfaff"/><circle cx="42" cy="40" r="4" fill="%23ccb8ff"/><circle cx="58" cy="40" r="4" fill="%23ccb8ff"/><path d="M42,55 Q50,60 58,55" fill="none" stroke="%23ccb8ff" stroke-width="2"/></svg>');
+        }
+        
+        /* Tema P2 - Pêssego Suave */
+        .certificate-container.theme-p2 {
+            border: 15px solid #ffe6e6;
+            background-color: #fffafa;
+        }
+        
+        .theme-p2 .certificate-border {
+            border: 1px solid #ffd9d9;
+        }
+        
+        .theme-p2 .header h1 {
+            color: #cc9999;
+        }
+        
+        .theme-p2 .header h2 {
+            color: #ddaaaa;
+            border-bottom: 1px dotted #ffcccc;
+        }
+        
+        .theme-p2 .info-section h3 {
+            color: #cc9999;
+            background-color: rgba(255, 240, 240, 0.5);
+            border-left: 3px solid #ffcccc;
+        }
+        
+        .theme-p2 .info-label {
+            color: #bb8888;
+        }
+        
+        .theme-p2 .info-value {
+            color: #aa7777;
+            border-bottom-color: #ffd9d9;
+        }
+        
+        .theme-p2 .info-section {
+            border-bottom: 1px solid #ffe6e6;
+        }
+        
+        .theme-p2 .special-notes {
+            background-color: rgba(255, 240, 240, 0.7);
+            border: 1px solid #ffd9d9;
+        }
+        
+        .theme-p2 .special-notes h3 {
+            color: #bb8888;
+        }
+        
+        .theme-p2 .special-notes p {
+            color: #aa7777;
+        }
+        
+        .theme-p2 .signature-line {
+            border-color: #ffcccc;
+        }
+        
+        .theme-p2 .signature-label {
+            color: #bb8888;
+        }
+        
+        .theme-p2 .baby-icon {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="45" r="25" fill="%23ffe6e6"/><circle cx="50" cy="45" r="20" fill="%23fffafa"/><circle cx="42" cy="40" r="4" fill="%23ffbfbf"/><circle cx="58" cy="40" r="4" fill="%23ffbfbf"/><path d="M42,55 Q50,60 58,55" fill="none" stroke="%23ffbfbf" stroke-width="2"/></svg>');
+        }
+        
+        /* Tema P3 - Mint Suave */
+        .certificate-container.theme-p3 {
+            border: 15px solid #e6fff0;
+            background-color: #fafffc;
+        }
+        
+        .theme-p3 .certificate-border {
+            border: 1px solid #d9ffeb;
+        }
+        
+        .theme-p3 .header h1 {
+            color: #88ccaa;
+        }
+        
+        .theme-p3 .header h2 {
+            color: #99ddbb;
+            border-bottom: 1px dotted #ccffe0;
+        }
+        
+        .theme-p3 .info-section h3 {
+            color: #88ccaa;
+            background-color: rgba(240, 255, 245, 0.5);
+            border-left: 3px solid #ccffe0;
+        }
+        
+        .theme-p3 .info-label {
+            color: #77bb99;
+        }
+        
+        .theme-p3 .info-value {
+            color: #66aa88;
+            border-bottom-color: #d9ffeb;
+        }
+        
+        .theme-p3 .info-section {
+            border-bottom: 1px solid #e6fff0;
+        }
+        
+        .theme-p3 .special-notes {
+            background-color: rgba(240, 255, 245, 0.7);
+            border: 1px solid #d9ffeb;
+        }
+        
+        .theme-p3 .special-notes h3 {
+            color: #77bb99;
+        }
+        
+        .theme-p3 .special-notes p {
+            color: #66aa88;
+        }
+        
+        .theme-p3 .signature-line {
+            border-color: #ccffe0;
+        }
+        
+        .theme-p3 .signature-label {
+            color: #77bb99;
+        }
+        
+        .theme-p3 .baby-icon {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="45" r="25" fill="%23e6fff0"/><circle cx="50" cy="45" r="20" fill="%23fafffc"/><circle cx="42" cy="40" r="4" fill="%23bfffda"/><circle cx="58" cy="40" r="4" fill="%23bfffda"/><path d="M42,55 Q50,60 58,55" fill="none" stroke="%23bfffda" stroke-width="2"/></svg>');
+        }
+        
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(200, 200, 200, 0.5);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 1000px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .form-container h3 {
+            color: #777;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 220px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #777;
+            font-weight: 400;
+            font-size: 15px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: white;
+            font-size: 16px;
+            color: #666;
+            transition: all 0.3s;
+            font-weight: 300;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #aaa;
+            box-shadow: 0 0 0 2px rgba(170, 170, 170, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 400;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            color: #777;
+            background-color: white;
+            border: 1px solid #ddd;
+            letter-spacing: 0.5px;
+        }
+        
+        #generateBtn {
+            background-color: #f0f0f0;
+            color: #666;
+            border-color: #ccc;
+        }
+        
+        #generateBtn:hover {
+            background-color: #e6e6e6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        #printBtn {
+            background-color: #f5f5f5;
+            color: #666;
+            border-color: #ccc;
+        }
+        
+        #printBtn:hover {
+            background-color: #ebebeb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        #themeToggle {
+            background-color: #f8f8f8;
+            color: #666;
+            border-color: #ccc;
+            margin-top: 10px;
+        }
+        
+        #themeToggle:hover {
+            background-color: #eee;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                background-image: none;
+            }
+            
+            .theme-selection, .form-container, .buttons {
+                display: none;
+            }
+            
+            .certificate-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 50px 45px;
+                width: 100%;
+                min-height: 100vh;
+            }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .pastel-title {
+            color: #aaa;
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+        
+        .delicate-line {
+            width: 100px;
+            height: 1px;
+            background-color: #ddd;
+            margin: 15px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-selection">
+        <div class="pastel-title">ESCOLHA SEU TEMA PASTEL</div>
+        <div class="delicate-line"></div>
+        <div class="theme-options">
+            <div class="theme-option theme-p1 active" data-theme="p1">
+                <div class="theme-badge">Suave</div>
+                <div class="theme-preview">
+                    <div class="decoration-sample"></div>
+                    <div class="decoration-sample"></div>
+                    <div class="decoration-sample"></div>
+                </div>
+                <div class="theme-name">Lavanda Suave</div>
+            </div>
+            <div class="theme-option theme-p2" data-theme="p2">
+                <div class="theme-badge">Doce</div>
+                <div class="theme-preview">
+                    <div class="decoration-sample"></div>
+                    <div class="decoration-sample"></div>
+                    <div class="decoration-sample"></div>
+                </div>
+                <div class="theme-name">Pêssego Suave</div>
+            </div>
+            <div class="theme-option theme-p3" data-theme="p3">
+                <div class="theme-badge">Fresco</div>
+                <div class="theme-preview">
+                    <div class="decoration-sample"></div>
+                    <div class="decoration-sample"></div>
+                    <div class="decoration-sample"></div>
+                </div>
+                <div class="theme-name">Mint Suave</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="certificateP1" class="certificate-container theme-p1">
+        <div class="certificate-border"></div>
+        <div class="watermark">BEBÊ REBORN</div>
+        
+        <div class="baby-icon"></div>
+        
+        <div class="decorations">
+            <div class="floating-elements">
+                <div class="floating-element" style="top:15%; left:10%; width:35px; height:35px; background-color:#e6d6ff; animation-delay:0s;"></div>
+                <div class="floating-element" style="top:25%; right:15%; width:30px; height:30px; background-color:#d9c7ff; animation-delay:2s;"></div>
+                <div class="floating-element" style="bottom:30%; left:20%; width:25px; height:25px; background-color:#ccb8ff; animation-delay:4s;"></div>
+                <div class="floating-element" style="bottom:20%; right:10%; width:40px; height:40px; background-color:#f0e6ff; animation-delay:6s;"></div>
+            </div>
+        </div>
+        
+        <div class="header">
+            <h1>CERTIDÃO DE NASCIMENTO</h1>
+            <h2>BEBÊ REBORN ESPECIAL</h2>
+        </div>
+        
+        <div class="content">
+            <div class="info-section">
+                <h3>DADOS DO BEBÊ</h3>
+                <div class="info-row">
+                    <div class="info-label">Nome do Bebê:</div>
+                    <div class="info-value" id="babyNameP1">Sophia Valentina dos Anjos</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Data de Nascimento:</div>
+                    <div class="info-value" id="birthDateP1">15 de Março de 2023</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Horário do Nascimento:</div>
+                    <div class="info-value" id="birthTimeP1">14:30 horas</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Local de Nascimento:</div>
+                    <div class="info-value" id="birthPlaceP1">Ateliê de Bonecas Encantadas</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Peso ao Nascer:</div>
+                    <div class="info-value" id="weightP1">3.2 kg</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Comprimento:</div>
+                    <div class="info-value" id="lengthP1">48 cm</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Cor dos Olhos:</div>
+                    <div class="info-value" id="eyeColorP1">Azul-acinzentado</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Cor do Cabelo:</div>
+                    <div class="info-value" id="hairColorP1">Loiro claro</div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>DADOS DA FAMÍLIA REBORN</h3>
+                <div class="info-row">
+                    <div class="info-label">Mãe Reborn:</div>
+                    <div class="info-value" id="rebornMotherP1">Ana Clara Reborn</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Data de Chegada ao Lar:</div>
+                    <div class="info-value" id="adoptionDateP1">20 de Abril de 2023</div>
+                </div>
+            </div>
+            
+            <div class="special-notes">
+                <h3>CARACTERÍSTICAS ESPECIAIS</h3>
+                <p id="specialFeaturesP1">Este bebê reborn possui características únicas, incluindo pintura manual em múltiplas camadas, enraizamento de cabelo fio a fio, corpo com peso realista e sombras naturais que conferem aparência de recém-nascido. Emite suave aroma de bebê.</p>
+            </div>
+        </div>
+        
+        <div class="signature-container">
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">Assinatura da Mãe</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="certificateP2" class="certificate-container theme-p2 hidden">
+        <!-- Conteúdo será clonado via JavaScript -->
+    </div>
+    
+    <div id="certificateP3" class="certificate-container theme-p3 hidden">
+        <!-- Conteúdo será clonado via JavaScript -->
+    </div>
+    
+    <div class="form-container">
+        <h3>Personalize a Certidão do seu Bebê Reborn</h3>
+        <div class="delicate-line"></div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="inputBabyName">Nome do Bebê:</label>
+                <input type="text" id="inputBabyName" placeholder="Ex: Sophia Valentina">
+            </div>
+            <div class="form-group">
+                <label for="inputBirthDate">Data de Nascimento:</label>
+                <input type="text" id="inputBirthDate" placeholder="Ex: 15 de Março de 2023">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="inputBirthTime">Horário do Nascimento:</label>
+                <input type="text" id="inputBirthTime" placeholder="Ex: 14:30 horas">
+            </div>
+            <div class="form-group">
+                <label for="inputBirthPlace">Local de Nascimento:</label>
+                <input type="text" id="inputBirthPlace" placeholder="Ex: Ateliê de Bonecas Encantadas">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="inputWeight">Peso ao Nascer:</label>
+                <input type="text" id="inputWeight" placeholder="Ex: 3.2 kg">
+            </div>
+            <div class="form-group">
+                <label for="inputLength">Comprimento:</label>
+                <input type="text" id="inputLength" placeholder="Ex: 48 cm">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="inputEyeColor">Cor dos Olhos:</label>
+                <input type="text" id="inputEyeColor" placeholder="Ex: Azul-acinzentado">
+            </div>
+            <div class="form-group">
+                <label for="inputHairColor">Cor do Cabelo:</label>
+                <input type="text" id="inputHairColor" placeholder="Ex: Loiro claro">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="inputRebornMother">Mãe Reborn:</label>
+                <input type="text" id="inputRebornMother" placeholder="Ex: Ana Clara Reborn">
+            </div>
+            <div class="form-group">
+                <label for="inputAdoptionDate">Data de Chegada ao Lar:</label>
+                <input type="text" id="inputAdoptionDate" placeholder="Ex: 20 de Abril de 2023">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="inputSpecialFeatures">Características Especiais:</label>
+                <textarea id="inputSpecialFeatures" placeholder="Descreva as características especiais do seu bebê reborn"></textarea>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button id="generateBtn">Gerar Certidão</button>
+            <button id="printBtn">Imprimir Certidão</button>
+            <button id="themeToggle">Trocar Tema</button>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar variáveis
+        let currentTheme = 'p1';
+        const themes = [
+            { id: 'p1', name: 'Lavanda Suave', certificateId: 'certificateP1' },
+            { id: 'p2', name: 'Pêssego Suave', certificateId: 'certificateP2' },
+            { id: 'p3', name: 'Mint Suave', certificateId: 'certificateP3' }
+        ];
+        
+        // Configurar seleção de tema
+        document.querySelectorAll('.theme-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const themeId = this.getAttribute('data-theme');
+                
+                // Remover classe active de todos
+                document.querySelectorAll('.theme-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                
+                // Adicionar classe active ao selecionado
+                this.classList.add('active');
+                
+                // Atualizar tema atual
+                currentTheme = themeId;
+                
+                // Efeito visual suave
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+                
+                // Esconder todos os certificados
+                document.querySelectorAll('.certificate-container').forEach(cert => {
+                    cert.classList.add('hidden');
+                });
+                
+                // Mostrar certificado do tema selecionado
+                document.getElementById(`certificate${themeId.toUpperCase()}`).classList.remove('hidden');
+            });
+        });
+        
+        // Configurar botão de gerar certidão
+        document.getElementById('generateBtn').addEventListener('click', function() {
+            // Coletar valores dos campos
+            const babyName = document.getElementById('inputBabyName').value || "Sophia Valentina dos Anjos";
+            const birthDate = document.getElementById('inputBirthDate').value || "15 de Março de 2023";
+            const birthTime = document.getElementById('inputBirthTime').value || "14:30 horas";
+            const birthPlace = document.getElementById('inputBirthPlace').value || "Ateliê de Bonecas Encantadas";
+            const weight = document.getElementById('inputWeight').value || "3.2 kg";
+            const length = document.getElementById('inputLength').value || "48 cm";
+            const eyeColor = document.getElementById('inputEyeColor').value || "Azul-acinzentado";
+            const hairColor = document.getElementById('inputHairColor').value || "Loiro claro";
+            const rebornMother = document.getElementById('inputRebornMother').value || "Ana Clara Reborn";
+            const adoptionDate = document.getElementById('inputAdoptionDate').value || "20 de Abril de 2023";
+            const specialFeatures = document.getElementById('inputSpecialFeatures').value || "Este bebê reborn possui características únicas, incluindo pintura manual em múltiplas camadas, enraizamento de cabelo fio a fio, corpo com peso realista e sombras naturais que conferem aparência de recém-nascido.";
+            
+            // Atualizar TODOS os certificados
+            themes.forEach(theme => {
+                const certId = theme.certificateId;
+                document.querySelector(`#${certId} #babyName${theme.id.toUpperCase()}`).textContent = babyName;
+                document.querySelector(`#${certId} #birthDate${theme.id.toUpperCase()}`).textContent = birthDate;
+                document.querySelector(`#${certId} #birthTime${theme.id.toUpperCase()}`).textContent = birthTime;
+                document.querySelector(`#${certId} #birthPlace${theme.id.toUpperCase()}`).textContent = birthPlace;
+                document.querySelector(`#${certId} #weight${theme.id.toUpperCase()}`).textContent = weight;
+                document.querySelector(`#${certId} #length${theme.id.toUpperCase()}`).textContent = length;
+                document.querySelector(`#${certId} #eyeColor${theme.id.toUpperCase()}`).textContent = eyeColor;
+                document.querySelector(`#${certId} #hairColor${theme.id.toUpperCase()}`).textContent = hairColor;
+                document.querySelector(`#${certId} #rebornMother${theme.id.toUpperCase()}`).textContent = rebornMother;
+                document.querySelector(`#${certId} #adoptionDate${theme.id.toUpperCase()}`).textContent = adoptionDate;
+                document.querySelector(`#${certId} #specialFeatures${theme.id.toUpperCase()}`).textContent = specialFeatures;
+            });
+            
+            // Efeito visual suave
+            const originalText = this.textContent;
+            this.textContent = "✓ Certidão Pronta";
+            this.style.backgroundColor = "#e8e8e8";
+            
+            setTimeout(() => {
+                this.textContent = originalText;
+                this.style.backgroundColor = "";
+            }, 1500);
+            
+            // Feedback suave para a criança
+            const babyNames = ["Luna", "Isabella", "Alice", "Helena", "Valentina", "Sophia", "Laura", "Manuela"];
+            const randomName = babyNames[Math.floor(Math.random() * babyNames.length)];
+            const themeName = themes.find(t => t.id === currentTheme).name;
+            
+            // Criar notificação suave
+            const notification = document.createElement('div');
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            notification.style.padding = '15px 25px';
+            notification.style.borderRadius = '8px';
+            notification.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
+            notification.style.border = '1px solid rgba(200, 200, 200, 0.5)';
+            notification.style.zIndex = '1000';
+            notification.style.color = '#777';
+            notification.style.fontSize = '14px';
+            notification.innerHTML = `Certidão de <strong>${babyName || randomName}</strong> gerada<br><small>Tema: ${themeName}</small>`;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        });
+        
+        // Configurar botão de imprimir
+        document.getElementById('printBtn').addEventListener('click', function() {
+            // Efeito visual suave
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = '';
+                window.print();
+            }, 150);
+        });
+        
+        // Configurar botão de trocar tema
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            // Efeito visual suave
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = '';
+                document.querySelector('.theme-selection').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 150);
+        });
+        
+        // Clonar conteúdo para os outros temas
+        function cloneCertificateContent() {
+            const originalCert = document.getElementById('certificateP1');
+            
+            // Para tema P2
+            const certP2 = document.getElementById('certificateP2');
+            certP2.innerHTML = originalCert.innerHTML;
+            
+            // Atualizar IDs para P2
+            certP2.querySelectorAll('[id]').forEach(el => {
+                if (el.id.endsWith('P1')) {
+                    el.id = el.id.replace('P1', 'P2');
+                }
+            });
+            
+            // Para tema P3
+            const certP3 = document.getElementById('certificateP3');
+            certP3.innerHTML = originalCert.innerHTML;
+            
+            // Atualizar IDs para P3
+            certP3.querySelectorAll('[id]').forEach(el => {
+                if (el.id.endsWith('P1')) {
+                    el.id = el.id.replace('P1', 'P3');
+                }
+            });
+            
+            // Adicionar elementos flutuantes únicos para cada tema
+            addFloatingElements();
+        }
+        
+        function addFloatingElements() {
+            // Elementos flutuantes para tema P2
+            const themeP2Floating = document.querySelector('#certificateP2 .floating-elements');
+            themeP2Floating.innerHTML = `
+                <div class="floating-element" style="top:20%; left:12%; width:30px; height:30px; background-color:#ffd9d9; animation-delay:1s;"></div>
+                <div class="floating-element" style="top:30%; right:18%; width:35px; height:35px; background-color:#ffcccc; animation-delay:3s;"></div>
+                <div class="floating-element" style="bottom:35%; left:22%; width:25px; height:25px; background-color:#ffbfbf; animation-delay:5s;"></div>
+                <div class="floating-element" style="bottom:25%; right:12%; width:40px; height:40px; background-color:#ffe6e6; animation-delay:7s;"></div>
+            `;
+            
+            // Elementos flutuantes para tema P3
+            const themeP3Floating = document.querySelector('#certificateP3 .floating-elements');
+            themeP3Floating.innerHTML = `
+                <div class="floating-element" style="top:18%; left:15%; width:32px; height:32px; background-color:#d9ffeb; animation-delay:0.5s;"></div>
+                <div class="floating-element" style="top:28%; right:20%; width:28px; height:28px; background-color:#ccffe0; animation-delay:2.5s;"></div>
+                <div class="floating-element" style="bottom:32%; left:25%; width:34px; height:34px; background-color:#bfffda; animation-delay:4.5s;"></div>
+                <div class="floating-element" style="bottom:22%; right:15%; width:38px; height:38px; background-color:#e6fff0; animation-delay:6.5s;"></div>
+            `;
+        }
+        
+        // Exemplo de preenchimento automático para teste
+        document.addEventListener('DOMContentLoaded', function() {
+            // Clonar conteúdo para outros temas
+            cloneCertificateContent();
+            
+            // Valores de exemplo para demonstração
+            document.getElementById('inputBabyName').value = "Isabella Luz Reborn";
+            document.getElementById('inputBirthDate').value = "10 de Maio de 2023";
+            document.getElementById('inputBirthTime').value = "09:15 horas";
+            document.getElementById('inputBirthPlace').value = "Estúdio Sonhos de Bebê";
+            document.getElementById('inputWeight').value = "2.8 kg";
+            document.getElementById('inputLength').value = "46 cm";
+            document.getElementById('inputEyeColor').value = "Castanho-mel";
+            document.getElementById('inputHairColor').value = "Castanho escuro";
+            document.getElementById('inputRebornMother').value = "Maria Artista Reborn";
+            document.getElementById('inputAdoptionDate').value = "25 de Maio de 2023";
+            document.getElementById('inputSpecialFeatures').value = "Bebê reborn com body de silicone, cabelo enraizado fio a fio, pintura manual em várias camadas, peso realista, sombreamento de veias, e capacidade de emitir som de choro suave.";
+        });
+    </script>
+</body>
+</html>
